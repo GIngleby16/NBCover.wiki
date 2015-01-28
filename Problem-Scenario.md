@@ -54,3 +54,7 @@ The following code finds jars in my module but they are not necessarily dependen
 * A way to get the source location for a Wrapped Jar that has source specified (The Sources/SourceGroup code does not find sources attached to wrapped jars)
 * A way to get the packages contain within a jar
 
+
+As you can see here I'm finding too many/unwanted jars:
+
+![](https://drive.google.com/uc?id=0B5xEn4nDS9p4bjJvaFVvaDJQTE0)
