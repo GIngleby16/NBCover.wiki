@@ -58,3 +58,41 @@ The following code finds jars in my module but they are not necessarily dependen
 As you can see here I'm finding too many/unwanted jars:
 
 ![](https://drive.google.com/uc?id=0B5xEn4nDS9p4bjJvaFVvaDJQTE0)
+
+
+## A real world example:
+
+I create a NetBeans Module Suite with two modules.
+###CoverageSuite
++ Module CoveragePlugin
++ Module Glazed Lists
+
+The Glazed Lists Module simply exposes a Wrapped Jar:
+
+###Glazed Lists
++ Source Packages
+  + com.delta.glazed (no files in this package)
++ Libraries
+  + JDK 1.7 (Default)
+  + **glazed_lists_java15.jar**  (Wrapped Library)
+
+### Coverage Plugin
++  Source Packages
+ + com.delta.coverage
+ + com.delta.coverage.actions
+ + com.delta.coverage.ui
++ Unit Test Packages
+ + com.delta.test
++ Libraries
+ + JDK 1.7 (Default)
+ + **commons-io-2.4.jar** (Wrapped Library)
+ + **jacocoagent.jar** (Wrapped Library)
+ + **Actions APIs**
+ + **Execution API**
+ + **Dialog API**
+ + **GlazedLists** (module reference)
+ + **Project API**
+
+The Jar files in bold are the ones I am trying to find and locate.  Also in the case of a Wrapped Library I'd like to locate the source code for this jar (if it was specified in the Module Dependencies dialog).
+
+Ideally I'd like the solution to work for all project types and not just NBModules.  J2SE, J2EE and Web projects are also of interest if a generic solution can be found.  If not - NBModules are my preference.
